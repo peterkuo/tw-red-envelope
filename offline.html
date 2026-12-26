@@ -1,102 +1,841 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="TW">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="tw-red-envelope — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Taiwan wedding red envelope and funeral white envelope amount suggestions with vertical calligraphy templates. 100% local, offline-ready.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="tw-red-envelope">
-  <meta property="og:description" content="tw-red-envelope — a simple offline counter for phones, tablets and desktops.">
-  <title>tw-red-envelope</title>
+  <meta property="og:title" content="Taiwan Red &amp; White Envelope Guide (TW)">
+  <meta property="og:description" content="Auspicious red/white envelope amounts by relationship &amp; venue tier in Taiwan, plus live vertical calligraphy envelope templates.">
+  <title>Taiwan Red &amp; White Envelope Guide (TW)</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #efece2;
+  --ink: #2c2a27;
+  --muted: #5d5952;
+  --accent: #9e352b;
+  --accent-ink: #fffef9;
+  --accent-soft: #f5e6e3;
+  --funeral: #3f4a54;
+  --funeral-soft: #e9ecef;
+  --line: #ddd8cb;
+  --radius: 14px;
+  --tap-min: 44px;
+  font: 100%/1.5 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body[data-mode="funeral"] {
+  --accent: #3f4a54;
+  --accent-soft: #e9ecef;
+}
+
+* { box-sizing: border-box }
+
 :root { --top-gap: 40px }
 @supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
+  :root { --top-gap: clamp(40px, 6svh, 72px) }
 }
 @media (max-height: 500px) {
   :root { --top-gap: 28px }
 }
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:max(7.4rem,112px); max-width:none; white-space:nowrap }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+}
+
+main {
+  width: min(100%, 60rem);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 10rem;
+}
+
+.brand strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.meta-line {
+  font-size: 0.78rem;
+  color: var(--muted);
+  user-select: text;
+}
+
+.author-tag {
+  opacity: 0.85;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+  border-radius: 10px;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+  filter: brightness(0.95);
+}
+
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: 11rem;
+  white-space: nowrap;
+  background: var(--surface);
+  font-size: 0.92rem;
+}
+
+#help {
+  width: var(--tap-min);
+  padding: 0;
+  font-weight: 700;
+  background: var(--surface-alt);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 18px;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (min-width: 520px) {
+  .panel { padding: 18px; }
+}
+
+.panel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  flex: 1 1 15rem;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.mode-switch button {
+  border: 0;
+  background: transparent;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 6px 10px;
+}
+
+.mode-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 1px 3px #0000001a;
+}
+
+.region-badge {
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.group-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.group-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.group-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.pill-grid {
+  display: grid;
+  gap: 7px;
+}
+
+.pill-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.pill-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+
+@media (max-width: 370px) {
+  .pill-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+
+.pill {
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.pill[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.result-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.result-kind {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.rule-tag {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.amount-value {
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.amount-hint {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-height: 1.3em;
+}
+
+.tier-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.tier-btn {
+  min-height: 44px;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  background: var(--surface);
+  padding: 6px 4px;
+}
+
+.tier-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tips-list {
+  margin: 2px 0 0;
+  padding-inline-start: 1.15rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.disclaimer {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.envelope-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.envelope-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.envelope-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-primary, .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+}
+
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.envelope-card {
+  position: relative;
+  width: min(100%, 15.5rem);
+  min-height: 20.5rem;
+  border-radius: 10px;
+  padding: 28px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 18px #1f1b1614;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.envelope-card[data-mode="wedding"] {
+  background: #9f3329;
+  color: #f9ecd0;
+  border: 1px solid #7d241c;
+}
+
+.envelope-card[data-mode="funeral"] {
+  background: #f8f7f3;
+  color: #26282a;
+  border: 1px solid #b8bec5;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 22px;
+  border-bottom: 1px dashed currentColor;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.seal-badge {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  opacity: 0.86;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.envelope-frame {
+  flex: 1;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 14px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 6px;
+  align-items: stretch;
+  opacity: 0.96;
+}
+
+.env-col {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.14em;
+  font-family: "PMingLiU", "DFKai-SB", "BiauKai", "Noto Serif TC", "Songti TC", Georgia, serif;
+}
+
+.env-sender {
+  grid-column: 1;
+  justify-self: start;
+  align-self: end;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  max-height: 11.5rem;
+  overflow-wrap: break-word;
+}
+
+.env-phrase {
+  grid-column: 2;
+  justify-self: center;
+  align-self: center;
+  font-size: 1.95rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.25;
+}
+
+.env-recipient {
+  grid-column: 3;
+  justify-self: end;
+  align-self: start;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  max-height: 12rem;
+  overflow-wrap: break-word;
+}
+
+.back-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.phrase-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.phrase-pill {
+  flex: 1 1 auto;
+  min-width: 4.8rem;
+  font-size: 0.88rem;
+}
+
+.name-inputs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 500px) {
+  .name-inputs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.field input {
+  min-height: var(--tap-min);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.94rem;
+  width: 100%;
+}
+
+.reset-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.privacy-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.btn-subtle {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+dialog::backdrop { background: #262d294d }
+dialog form { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+dialog h2 { margin: 0 }
+dialog h3 { margin: 1rem 0 0.25rem; font-size: 1rem }
+dialog p { margin: 0.25rem 0 0.5rem; font-size: 0.94rem; line-height: 1.55 }
+.guide-section { padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); margin-bottom: 1rem }
+
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none; background: var(--surface-alt) }
+footer { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem; font-size: 0.92rem }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center }
+footer a, summary { color: #345747; cursor: pointer }
+pre { white-space: pre-wrap; overflow-wrap: anywhere }
 
 #update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--surface-alt); overflow-wrap: anywhere }
+#update:disabled { opacity: 0.6 }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.94rem }
+#offline { overflow-wrap: anywhere }
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { position:fixed; inset:auto auto calc(env(safe-area-inset-bottom,0px) + 18px) 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { opacity:1 }
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer }
+#versions[open] { padding-bottom: 10px }
+#versions p { margin: 6px 0 12px; font-size: 0.94rem; line-height: 1.5 }
+.current-version { font-weight: 600 }
+#pastVersions { list-style: none; padding: 0; margin: 0 }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted) }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--surface-alt); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; border: 1px solid var(--line) }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100% }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer }
+#versions [hidden] { display: none }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+#pastVersions a:active { opacity: 0.72 }
+
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.92rem;
+  max-width: min(92vw, 25rem);
+  text-align: center;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#toast.has-action {
+  pointer-events: auto;
+}
+
+#toast:popover-open, #toast.show { opacity: 1 }
+
+.toast-undo {
+  min-width: 44px;
+  min-height: 32px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #ffffff55;
+  background: #ffffff22;
+  color: var(--surface);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.toast-undo[hidden] { display: none }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
-<body>
+<body data-mode="wedding">
   <main>
     <header>
-      <strong dir="ltr">tw-red-envelope</strong>
-      <small id="version" dir="ltr"></small>
-      <select id="language" aria-label="Language"></select>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+      <div class="brand">
+        <strong id="appTitle" data-text="appTitle">Taiwan Red &amp; White Envelope</strong>
+        <small class="meta-line" dir="ltr"><span id="version"></span> · Beta <span class="author-tag">by TaiOne</span></small>
+      </div>
+      <div class="header-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div class="workspace">
+      <section class="panel panel-calc" aria-labelledby="calcHeading">
+        <div class="panel-top">
+          <h1 id="calcHeading" class="sr-only" data-text="appTitle">Taiwan Red &amp; White Envelope</h1>
+          <div class="mode-switch" role="group" aria-label="Envelope type">
+            <button id="modeWedding" type="button" aria-pressed="true" data-text="modeWedding">Wedding (Red)</button>
+            <button id="modeFuneral" type="button" aria-pressed="false" data-text="modeFuneral">Funeral (White)</button>
+          </div>
+          <span class="region-badge" data-text="regionBadge">Taiwan (TW) · TWD</span>
+        </div>
+
+        <div class="control-group">
+          <div class="group-label" data-text="labelRelationship">Relationship</div>
+          <div class="pill-grid pill-grid-3" role="group" aria-label="Relationship">
+            <button id="rel-acquaintance" type="button" class="pill" data-rel="acquaintance" aria-pressed="false" data-text="relAcquaintance">Coworker</button>
+            <button id="rel-friend" type="button" class="pill" data-rel="friend" aria-pressed="false" data-text="relFriend">Friend</button>
+            <button id="rel-close" type="button" class="pill" data-rel="close" aria-pressed="true" data-text="relClose">Close Friend</button>
+            <button id="rel-bestie" type="button" class="pill" data-rel="bestie" aria-pressed="false" data-text="relBestie">Best Friend</button>
+            <button id="rel-relative" type="button" class="pill" data-rel="relative" aria-pressed="false" data-text="relRelative">Relative</button>
+            <button id="rel-family" type="button" class="pill" data-rel="family" aria-pressed="false" data-text="relFamily">Immediate Family</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div id="venueLabel" class="group-label" data-text="labelVenueWedding">Venue Tier</div>
+          <div class="pill-grid pill-grid-2" role="group" aria-label="Venue or occasion">
+            <button id="venue-absent" type="button" class="pill" data-venue="absent" aria-pressed="false">Gift Only</button>
+            <button id="venue-banquet" type="button" class="pill" data-venue="banquet" aria-pressed="false">Casual Banquet</button>
+            <button id="venue-hall" type="button" class="pill" data-venue="hall" aria-pressed="true">Banquet Hall</button>
+            <button id="venue-hotel" type="button" class="pill" data-venue="hotel" aria-pressed="false">5-Star Hotel</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="guestsGroup">
+          <div class="group-label-row">
+            <span class="group-label" data-text="labelGuests">Attendees</span>
+            <small id="guestsNote" class="group-note"></small>
+          </div>
+          <div class="pill-grid pill-grid-3" role="group" aria-label="Attendees">
+            <button id="guests-1" type="button" class="pill" data-guests="1" aria-pressed="true" data-text="guests1">1 Guest</button>
+            <button id="guests-2" type="button" class="pill" data-guests="2" aria-pressed="false" data-text="guests2">2 Guests</button>
+            <button id="guests-3" type="button" class="pill" data-guests="3" aria-pressed="false" data-text="guests3">Family (3+)</button>
+          </div>
+        </div>
+
+        <div class="result-card" aria-live="polite">
+          <div class="result-head">
+            <span id="resultKind" class="result-kind"></span>
+            <span id="ruleTag" class="rule-tag"></span>
+          </div>
+          <div id="amountValue" class="amount-value" dir="ltr">NT$ 3,600</div>
+          <p id="amountHint" class="amount-hint"></p>
+
+          <div class="tier-row" role="group" aria-label="Suggested amount tiers">
+            <button id="tier-0" type="button" class="tier-btn" dir="ltr" aria-pressed="false">NT$ 2,600</button>
+            <button id="tier-1" type="button" class="tier-btn" dir="ltr" aria-pressed="true">NT$ 3,600</button>
+            <button id="tier-2" type="button" class="tier-btn" dir="ltr" aria-pressed="false">NT$ 6,000</button>
+          </div>
+
+          <ul class="tips-list">
+            <li id="tip-0"></li>
+            <li id="tip-1"></li>
+            <li id="tip-2"></li>
+          </ul>
+          <p class="disclaimer" data-text="disclaimer"></p>
+        </div>
+      </section>
+
+      <section class="panel panel-envelope" aria-labelledby="envelopeHeading">
+        <div class="envelope-head">
+          <h2 id="envelopeHeading" data-text="templateHeading">Vertical Envelope Template</h2>
+          <div class="envelope-actions">
+            <button id="copySummary" type="button" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span data-text="shareSummary">Share / Copy</span>
+            </button>
+            <button id="copyEnvelope" type="button" class="btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copyText">Copy Writing</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="envelope-stage">
+          <div id="envelopeCard" class="envelope-card" data-mode="wedding" dir="ltr">
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <span id="sealBadge" class="seal-badge"></span>
+            <div class="envelope-frame">
+              <div id="envRecipient" class="env-col env-recipient"></div>
+              <div id="envPhrase" class="env-col env-phrase"></div>
+              <div id="envSender" class="env-col env-sender"></div>
+            </div>
+          </div>
+          <p id="backNote" class="back-note"></p>
+        </div>
+
+        <div class="control-group">
+          <div class="group-label" data-text="labelPhrase">Greeting / Condolence</div>
+          <div class="phrase-grid" role="group" aria-label="Calligraphy phrase">
+            <button id="phrase-0" type="button" class="pill phrase-pill" aria-pressed="true"></button>
+            <button id="phrase-1" type="button" class="pill phrase-pill" aria-pressed="false"></button>
+            <button id="phrase-2" type="button" class="pill phrase-pill" aria-pressed="false"></button>
+            <button id="phrase-3" type="button" class="pill phrase-pill" aria-pressed="false"></button>
+            <button id="phrase-4" type="button" class="pill phrase-pill" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <div class="name-inputs">
+          <label class="field">
+            <span id="recipientLabel" data-text="labelRecipient">Recipient (optional)</span>
+            <input id="recipientInput" type="text" maxlength="24" autocomplete="off">
+          </label>
+          <label class="field">
+            <span id="senderLabel" data-text="labelSender">Sender signature (optional)</span>
+            <input id="senderInput" type="text" maxlength="20" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="reset-row">
+          <span class="privacy-note" data-text="localOnlyNote">100% local preview · names are never uploaded or shared in URLs</span>
+          <button id="resetEnvelope" type="button" class="btn-subtle" data-text="resetDefaults">Reset</button>
+        </div>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+    <section class="guide-section">
+      <h3 data-text="guideRegionTitle">Region &amp; Scope</h3>
+      <p data-text="guideRegionBody"></p>
+      <h3 data-text="guideRulesTitle">Amount Rules</h3>
+      <p data-text="guideRulesBody"></p>
+      <h3 data-text="guideTemplateTitle">Envelope Layout</h3>
+      <p data-text="guideTemplateBody"></p>
+      <p class="disclaimer" data-text="disclaimer"></p>
+    </section>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -126,14 +865,160 @@ SOFTWARE.</pre></details>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
+  </div>
 <script>
 const RELEASE = 'v001';
 </script>
 <script>
 'use strict';
 
-const messages = {
+// (A) Hard region-locked app (TW): product UI is authored in zh-TW and en;
+// all other 16 locales keep localized system/help strings and safely fall back to en product UI.
+const enApp = {
+  appTitle: 'Taiwan Red & White Envelope Guide',
+  regionBadge: 'Taiwan (TW) · TWD',
+  modeWedding: 'Wedding (Red)',
+  modeFuneral: 'Funeral (White)',
+  labelRelationship: 'Relationship',
+  relAcquaintance: 'Coworker',
+  relFriend: 'Friend',
+  relClose: 'Close Friend',
+  relBestie: 'Best Friend',
+  relRelative: 'Relative',
+  relFamily: 'Family',
+  labelVenueWedding: 'Venue Tier',
+  labelVenueFuneral: 'Attendance Type',
+  venueAbsent: 'Gift Only',
+  venueBanquet: 'Casual Banquet',
+  venueHall: 'Banquet Hall',
+  venueHotel: '5-Star Hotel',
+  funeralAbsent: 'Gift Only',
+  funeralPublic: 'Public Memorial',
+  funeralFamily: 'Family Service',
+  funeralReligious: 'Religious Service',
+  labelGuests: 'Attendees',
+  guestsNoteAbsent: 'Not applicable when sending gift only',
+  guestsNoteFuneral: 'Funeral amounts depend on closeness, not headcount',
+  guests1: '1 Guest',
+  guests2: '2 Guests',
+  guests3: 'Family (3+)',
+  resultWedding: 'Suggested Red Envelope',
+  resultFuneral: 'Suggested White Envelope',
+  ruleWedding: 'Auspicious even numbers (avoid 4)',
+  ruleFuneral: 'Traditional odd numbers (even + 100)',
+  rangeLabel: 'Typical range',
+  weddingHintNote: 'Avoid 4,000 and odd thousands (3,000 / 5,000). Some elders also skip 8,000.',
+  funeralHintNote: 'Must be an odd amount (e.g. 1,100 / 2,100 / 3,100) so misfortune comes only once.',
+  tipWedding0: 'Leave flap unsealed (fold down only) for reception counting and lasting ties.',
+  tipWedding1: 'If you previously received a red envelope from them, match or raise one tier.',
+  tipWedding2: 'Keep the front purely calligraphic; optionally note amount on the back bottom-left.',
+  tipFuneral0: 'Seal the white envelope tightly with glue or sticker to signify closure.',
+  tipFuneral1: 'Avoid saying "goodbye" when leaving; offer brief condolences such as "請節哀".',
+  tipFuneral2: 'Do not send a late white envelope after the cremation/burial day; send flowers instead.',
+  templateHeading: 'Vertical Envelope Template',
+  shareSummary: 'Share / Copy',
+  copyText: 'Copy Writing',
+  sealOpen: 'Fold Only (Unsealed)',
+  sealClosed: 'Seal Tightly',
+  backNoteWedding: 'Back bottom-left note: 內附禮金 NT$ {amount} (keep front clear of amounts).',
+  backNoteFuneral: 'Back bottom-left note: 內附奠儀 NT$ {amount} (keep front clear of amounts).',
+  labelPhrase: 'Calligraphy Phrase',
+  labelRecipient: 'Recipient (optional)',
+  labelSender: 'Sender Signature (optional)',
+  recipientPhWedding: 'e.g. 王小明 ＆ 陳小美',
+  recipientPhFuneral: 'e.g. 王老先生',
+  senderPh: 'e.g. 林大華',
+  localOnlyNote: '100% local · names never uploaded or put in URLs',
+  resetDefaults: 'Reset',
+  undo: 'Undo',
+  copiedSummary: 'Copied summary & link',
+  copiedWriting: 'Copied vertical envelope text',
+  copyFailed: 'Copy unavailable — please select text directly',
+  resetDone: 'Envelope reset',
+  disclaimer: 'For local reference only based on 2026 Taiwan banquet & etiquette norms; adjust for regional customs and personal closeness.',
+  guideRegionTitle: 'Region & Scope (TW)',
+  guideRegionBody: 'Built specifically for Taiwan (TW) wedding red envelopes and funeral white envelopes in New Taiwan Dollars (TWD). Product UI is provided in Traditional Chinese (zh-TW) and English (en); other languages keep localized Help & install instructions and fall back to English.',
+  guideRulesTitle: 'Even vs. Odd Amount Rules',
+  guideRulesBody: 'Taiwan wedding red envelopes use auspicious even numbers (1,200 / 1,600 / 2,000 / 2,200 / 2,600 / 3,600 / 6,000 / 6,600 / 8,800 / 10,000+) and avoid the digit 4 or odd thousands like 3,000 and 5,000. Funeral white envelopes must be odd amounts (1,100 / 1,500 / 2,100 / 2,500 / 3,100 / 5,100 / 10,100) and should always be sealed.',
+  guideTemplateTitle: 'Vertical Calligraphy Layout',
+  guideTemplateBody: 'Traditional Chinese envelopes read vertically from right to left: recipient on the upper right, greeting or condolence phrase centered in large characters, and sender signature on the lower left. Custom names stay strictly on your device.'
+};
+
+const zhTwApp = {
+  appTitle: '台灣紅白包行情＆禮袋範本',
+  regionBadge: '台灣適用 (TW) · TWD',
+  modeWedding: '紅包・婚禮喜慶',
+  modeFuneral: '白包・喪禮奠儀',
+  labelRelationship: '交情與關係',
+  relAcquaintance: '同事／點頭之交',
+  relFriend: '普通朋友／同學',
+  relClose: '熟識好友',
+  relBestie: '摯友／伴郎伴娘',
+  relRelative: '親戚長平輩',
+  relFamily: '直系至親',
+  labelVenueWedding: '場地／出席方式',
+  labelVenueFuneral: '致意場合／出席方式',
+  venueAbsent: '禮到人不到',
+  venueBanquet: '流水席／一般餐廳',
+  venueHall: '婚宴會館',
+  venueHotel: '五星級飯店',
+  funeralAbsent: '禮到人不到',
+  funeralPublic: '公祭致意',
+  funeralFamily: '家祭追思',
+  funeralReligious: '法會／教會追思',
+  labelGuests: '出席人數',
+  guestsNoteAbsent: '禮到人不到不計人數',
+  guestsNoteFuneral: '白包依交情與致意方式評估',
+  guests1: '單人出席',
+  guests2: '攜伴（2人）',
+  guests3: '全家（3人+）',
+  resultWedding: '建議婚禮紅包',
+  resultFuneral: '建議喪禮白包（奠儀）',
+  ruleWedding: '雙數吉祥（避開 4 與單千）',
+  ruleFuneral: '單數致意（雙數＋100）',
+  rangeLabel: '常見區間',
+  weddingHintNote: '避開 4,000 與 3,000 / 5,000 等單數感金額；部分長輩亦忌 8,000。',
+  funeralHintNote: '台灣白包須為單數（如 1,100、2,100、3,100），象徵壞事只此一次。',
+  tipWedding0: '袋口折下即可「不封口」，方便收禮台點收，也象徵緣分長久。',
+  tipWedding1: '遵循「只進不退」：曾收過對方紅包時，回禮宜持平或高一級。',
+  tipWedding2: '正面僅寫題字；若要備註金額，可寫於背面左下角。',
+  tipFuneral0: '白包袋口「務必封口」（膠水或封貼），代表哀傷到此為止。',
+  tipFuneral1: '離開靈堂不可說「再見」，輕聲致意「請節哀、保重」即可。',
+  tipFuneral2: '過了出殯／告別式後不宜補送白包，可改以花籃或致意替代。',
+  templateHeading: '直式禮袋書寫範本',
+  shareSummary: '分享／複製建議',
+  copyText: '複製題字文字',
+  sealOpen: '折下不封口',
+  sealClosed: '務必封口',
+  backNoteWedding: '背面左下角可註記：「內附禮金 NT$ {amount}」（正面不寫金額）。',
+  backNoteFuneral: '背面左下角可註記：「內附奠儀 NT$ {amount}」（正面不寫金額）。',
+  labelPhrase: '賀詞／輓詞快選',
+  labelRecipient: '收禮人／對象（選填）',
+  labelSender: '送禮人署名（選填）',
+  recipientPhWedding: '例：王小明 ＆ 陳小美',
+  recipientPhFuneral: '例：王老先生',
+  senderPh: '例：林大華',
+  localOnlyNote: '100% 本機試算 · 姓名絕不上傳亦不寫入網址',
+  resetDefaults: '重設範本',
+  undo: '復原',
+  copiedSummary: '已複製建議摘要與連結',
+  copiedWriting: '已複製直式禮袋文字',
+  copyFailed: '無法自動複製，請直接選取畫面文字',
+  resetDone: '已重設禮袋範本',
+  disclaimer: '僅供本機試算與台灣常見禮俗參考，實際金額仍依各地習俗、餐廳桌價與個人交情酌情調整（2026 台灣行情基準）。',
+  guideRegionTitle: '適用地區與語系範圍（TW）',
+  guideRegionBody: '本工具專為台灣（TW）婚喪禮俗與新台幣（TWD）紅白包設計。依地區限定 App 規範，產品內文提供繁體中文（zh-TW）與英文（en）雙語；其餘語系保留完整安裝與操作說明，並安全回退顯示英文產品介面。',
+  guideRulesTitle: '紅包雙數、白包單數原則',
+  guideRulesBody: '台灣婚禮紅包採吉祥雙數（1,200、1,600、2,000、2,200、2,600、3,600、6,000、6,600、8,800、10,000 等），避開數字 4 與 3,000 / 5,000。喪禮白包則須包單數（1,100、1,500、2,100、2,500、3,100、5,100、10,100），且袋口必須封實。',
+  guideTemplateTitle: '直式禮袋書寫順序',
+  guideTemplateBody: '傳統直式由右至左書寫：右上角寫受禮人／受輓對象稱謂，正中央大字寫賀詞或輓詞，左下角寫送禮人署名與敬詞（敬賀／敬輓）。自訂姓名僅留存於本機瀏覽器，不會外傳。'
+};
+
+const baseMessages = {
   "en": {
     "name": "English",
     "pastTitle": "Version history",
@@ -694,6 +1579,12 @@ const messages = {
   }
 };
 
+const messages = {};
+for (const [code, base] of Object.entries(baseMessages)) {
+  const appPart = code === 'zh-TW' ? zhTwApp : enApp;
+  messages[code] = Object.assign({}, base, appPart);
+}
+
 function matchLanguage(tag) {
   if (!tag) return;
   const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
@@ -716,72 +1607,546 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 'use strict';
 
 const el = id => document.getElementById(id);
-const storageKey = 'tw-red-envelope.language';
-const language = el('language');
-const dialog = document.querySelector('dialog');
-const toast = el('toast');
-let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
-  if (!toast) return;
-  clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
-  if (typeof toast.showPopover === 'function') {
-    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    try { toast.showPopover(); } catch {}
+const langStorageKey = 'tw-red-envelope.language';
+const stateStorageKey = 'tw-red-envelope.state.v1';
+
+const WEDDING_POOL = [1200, 1600, 2000, 2200, 2600, 3600, 6000, 6600, 8800, 10000, 12000, 16000, 20000, 36000];
+const FUNERAL_POOL = [1100, 1500, 2100, 2500, 3100, 5100, 6100, 10100];
+
+const WEDDING_MATRIX = {
+  absent:   { acquaintance: 1200, friend: 1600, close: 2000, bestie: 2600, relative: 2600, family: 3600 },
+  banquet:  { acquaintance: 1600, friend: 2000, close: 2600, bestie: 3600, relative: 3600, family: 6600 },
+  hall:     { acquaintance: 2000, friend: 2200, close: 3600, bestie: 6000, relative: 3600, family: 10000 },
+  hotel:    { acquaintance: 2600, friend: 3600, close: 6000, bestie: 6600, relative: 6000, family: 12000 }
+};
+
+const FUNERAL_MATRIX = {
+  absent:    { acquaintance: 1100, friend: 1100, close: 1500, bestie: 2100, relative: 2100, family: 3100 },
+  public:    { acquaintance: 1100, friend: 1500, close: 2100, bestie: 3100, relative: 3100, family: 5100 },
+  family:    { acquaintance: 1500, friend: 2100, close: 2500, bestie: 3100, relative: 5100, family: 10100 },
+  religious: { acquaintance: 1100, friend: 1500, close: 2100, bestie: 3100, relative: 3100, family: 5100 }
+};
+
+const WEDDING_PHRASES = ['百年好合', '永浴愛河', '新婚誌喜', '琴瑟和鳴', '早生貴子'];
+const FUNERAL_PHRASES = ['奠儀', '音容宛在', '典範長存', '德望永昭', '安息主懷'];
+
+const REL_IDS = {
+  acquaintance: 'rel-acquaintance',
+  friend: 'rel-friend',
+  close: 'rel-close',
+  bestie: 'rel-bestie',
+  relative: 'rel-relative',
+  family: 'rel-family'
+};
+
+const VENUE_IDS = ['venue-absent', 'venue-banquet', 'venue-hall', 'venue-hotel'];
+const WEDDING_VENUES = ['absent', 'banquet', 'hall', 'hotel'];
+const FUNERAL_VENUES = ['absent', 'public', 'family', 'religious'];
+const GUEST_IDS = { 1: 'guests-1', 2: 'guests-2', 3: 'guests-3' };
+const TIER_IDS = ['tier-0', 'tier-1', 'tier-2'];
+const PHRASE_IDS = ['phrase-0', 'phrase-1', 'phrase-2', 'phrase-3', 'phrase-4'];
+
+function computeRecommendation(opts) {
+  const mode = opts.mode === 'funeral' ? 'funeral' : 'wedding';
+  const rel = Object.hasOwn(REL_IDS, opts.rel) ? opts.rel : 'close';
+  if (mode === 'wedding') {
+    const venue = WEDDING_VENUES.includes(opts.venue) ? opts.venue : 'hall';
+    const guests = [1, 2, 3].includes(Number(opts.guests)) ? Number(opts.guests) : 1;
+    const base = WEDDING_MATRIX[venue][rel];
+    let idx = WEDDING_POOL.indexOf(base);
+    if (idx < 0) idx = 3;
+    if (venue !== 'absent') {
+      if (guests === 2) idx = Math.min(WEDDING_POOL.length - 1, idx + 2);
+      else if (guests === 3) idx = Math.min(WEDDING_POOL.length - 1, idx + 3);
+    }
+    const start = Math.max(0, Math.min(WEDDING_POOL.length - 3, idx - 1));
+    const tiers = [WEDDING_POOL[start], WEDDING_POOL[start + 1], WEDDING_POOL[start + 2]];
+    return { suggested: WEDDING_POOL[idx], tiers, min: tiers[0], max: tiers[2] };
   }
-  toast.classList.add('show');
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
+  const occasion = FUNERAL_VENUES.includes(opts.occasion) ? opts.occasion : 'public';
+  const base = FUNERAL_MATRIX[occasion][rel];
+  let idx = FUNERAL_POOL.indexOf(base);
+  if (idx < 0) idx = 2;
+  const start = Math.max(0, Math.min(FUNERAL_POOL.length - 3, idx - 1));
+  const tiers = [FUNERAL_POOL[start], FUNERAL_POOL[start + 1], FUNERAL_POOL[start + 2]];
+  return { suggested: FUNERAL_POOL[idx], tiers, min: tiers[0], max: tiers[2] };
+}
+
+function formatTWD(n) {
+  return 'NT$ ' + Number(n).toLocaleString('en-US');
+}
+
+function buildEnvelopeLines(opts) {
+  const isFuneral = opts.mode === 'funeral';
+  const rawRecipient = (opts.recipient || '').trim();
+  const rawSender = (opts.sender || '').trim();
+  const phraseList = isFuneral ? FUNERAL_PHRASES : WEDDING_PHRASES;
+  const phrase = phraseList.includes(opts.phrase) ? opts.phrase : phraseList[0];
+
+  if (isFuneral) {
+    const recipient = rawRecipient ? `敬悼 ${rawRecipient} 千古` : '敬悼 先賢 千古';
+    const senderPrefix = opts.rel === 'family' || opts.rel === 'relative' ? '晚輩 ' : '友 ';
+    const sender = rawSender ? `${senderPrefix}${rawSender} 敬輓` : '晚輩 敬輓';
+    return { recipient, phrase, sender };
+  }
+  const recipient = rawRecipient ? `祝 ${rawRecipient} 賢伉儷` : '祝 新郎 ＆ 新娘 賢伉儷';
+  const senderPrefix = opts.rel === 'family' || opts.rel === 'relative' ? '' : '友 ';
+  const sender = rawSender ? `${senderPrefix}${rawSender} 敬賀` : '友 敬賀';
+  return { recipient, phrase, sender };
+}
+
+function parseHashState() {
+  const hash = (location.hash || '').replace(/^#/, '');
+  if (!hash) return {};
+  const params = new URLSearchParams(hash);
+  const patch = {};
+  const m = params.get('mode');
+  if (m === 'wedding' || m === 'funeral') patch.mode = m;
+  const r = params.get('rel');
+  if (r && Object.hasOwn(REL_IDS, r)) patch.rel = r;
+  const v = params.get('venue');
+  if (v && WEDDING_VENUES.includes(v)) patch.venue = v;
+  if (v && FUNERAL_VENUES.includes(v)) patch.occasion = v;
+  const g = Number(params.get('guests'));
+  if ([1, 2, 3].includes(g)) patch.guests = g;
+  const p = params.get('phrase');
+  if (p && (WEDDING_PHRASES.includes(p) || FUNERAL_PHRASES.includes(p))) patch.phrase = p;
+  return patch;
+}
+
+if (typeof document !== 'undefined') {
+  const language = el('language');
+  const dialog = document.querySelector('dialog');
+  const toast = el('toast');
+  const toastText = el('toastText');
+  const toastUndo = el('toastUndo');
+  let toastTimer = 0;
+  let undoAction = null;
+
+  function hideToast() {
+    clearTimeout(toastTimer);
+    if (!toast) return;
+    toast.classList.remove('show', 'has-action');
+    if (toastUndo) toastUndo.hidden = true;
+    undoAction = null;
     if (typeof toast.hidePopover === 'function') {
       try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
     }
-  }, durationMs);
-}
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
-el('version').textContent = RELEASE;
-language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+  }
 
-function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
-  document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.options[0].textContent = t.auto;
-  language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
-  const fb = el('feedback');
-  if (fb) {
-    const ver = typeof RELEASE === 'string' ? RELEASE : '';
-    const params = new URLSearchParams({ app: 'tw-red-envelope', v: ver, lang: code });
-    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  function showToast(message, durationMs = 1800, onUndo = null) {
+    if (!toast || !toastText) return;
+    clearTimeout(toastTimer);
+    toastText.textContent = String(message ?? '');
+    undoAction = typeof onUndo === 'function' ? onUndo : null;
+    if (toastUndo) toastUndo.hidden = !undoAction;
+    toast.classList.toggle('has-action', Boolean(undoAction));
+    if (typeof toast.showPopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      try { toast.showPopover(); } catch {}
+    }
+    toast.classList.add('show');
+    toastTimer = setTimeout(hideToast, durationMs);
   }
-}
-language.onchange = () => {
-  choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
+
+  if (toastUndo) {
+    toastUndo.addEventListener('click', () => {
+      const fn = undoAction;
+      hideToast();
+      if (fn) fn();
+    });
   }
+
+  const DEFAULT_STATE = {
+    schemaVersion: 1,
+    mode: 'wedding',
+    rel: 'close',
+    venue: 'hall',
+    occasion: 'public',
+    guests: 1,
+    customAmount: null,
+    phraseWedding: WEDDING_PHRASES[0],
+    phraseFuneral: FUNERAL_PHRASES[0],
+    recipient: '',
+    sender: ''
+  };
+
+  function loadState() {
+    let saved = {};
+    try {
+      const raw = localStorage.getItem(stateStorageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) saved = parsed;
+      }
+    } catch {}
+    const fromHash = parseHashState();
+    const merged = Object.assign({}, DEFAULT_STATE, saved, fromHash);
+    if (fromHash.phrase) {
+      if (merged.mode === 'funeral' && FUNERAL_PHRASES.includes(fromHash.phrase)) merged.phraseFuneral = fromHash.phrase;
+      if (merged.mode === 'wedding' && WEDDING_PHRASES.includes(fromHash.phrase)) merged.phraseWedding = fromHash.phrase;
+    }
+    if (!['wedding', 'funeral'].includes(merged.mode)) merged.mode = 'wedding';
+    if (!Object.hasOwn(REL_IDS, merged.rel)) merged.rel = 'close';
+    if (!WEDDING_VENUES.includes(merged.venue)) merged.venue = 'hall';
+    if (!FUNERAL_VENUES.includes(merged.occasion)) merged.occasion = 'public';
+    if (![1, 2, 3].includes(Number(merged.guests))) merged.guests = 1;
+    else merged.guests = Number(merged.guests);
+    if (!WEDDING_PHRASES.includes(merged.phraseWedding)) merged.phraseWedding = WEDDING_PHRASES[0];
+    if (!FUNERAL_PHRASES.includes(merged.phraseFuneral)) merged.phraseFuneral = FUNERAL_PHRASES[0];
+    merged.recipient = typeof merged.recipient === 'string' ? merged.recipient.slice(0, 24) : '';
+    merged.sender = typeof merged.sender === 'string' ? merged.sender.slice(0, 20) : '';
+    merged.customAmount = Number.isFinite(merged.customAmount) ? merged.customAmount : null;
+    return merged;
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(stateStorageKey, JSON.stringify(state));
+    } catch {}
+  }
+
+  let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+  try { choice ||= matchLanguage(localStorage.getItem(langStorageKey)); } catch {}
+  el('version').textContent = RELEASE;
+  language.add(new Option('', 'auto'));
+  for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+  function currentLang() {
+    return choice || detectLanguage(navigator.languages, navigator.language);
+  }
+
+  function render() {
+    const code = currentLang();
+    const t = messages[code];
+    const isFuneral = state.mode === 'funeral';
+    document.body.dataset.mode = state.mode;
+    document.title = t.appTitle;
+
+    el('modeWedding').setAttribute('aria-pressed', String(!isFuneral));
+    el('modeFuneral').setAttribute('aria-pressed', String(isFuneral));
+
+    for (const [relKey, id] of Object.entries(REL_IDS)) {
+      el(id).setAttribute('aria-pressed', String(state.rel === relKey));
+    }
+
+    const venueKeys = isFuneral ? FUNERAL_VENUES : WEDDING_VENUES;
+    const venueLabelMap = isFuneral
+      ? { absent: t.funeralAbsent, public: t.funeralPublic, family: t.funeralFamily, religious: t.funeralReligious }
+      : { absent: t.venueAbsent, banquet: t.venueBanquet, hall: t.venueHall, hotel: t.venueHotel };
+    const activeVenue = isFuneral ? state.occasion : state.venue;
+
+    el('venueLabel').textContent = isFuneral ? t.labelVenueFuneral : t.labelVenueWedding;
+    VENUE_IDS.forEach((id, i) => {
+      const btn = el(id);
+      const key = venueKeys[i];
+      btn.dataset.venue = key;
+      btn.textContent = venueLabelMap[key];
+      btn.setAttribute('aria-pressed', String(activeVenue === key));
+    });
+
+    const guestsDisabled = isFuneral || activeVenue === 'absent';
+    el('guestsNote').textContent = isFuneral ? t.guestsNoteFuneral : (activeVenue === 'absent' ? t.guestsNoteAbsent : '');
+    for (const [gKey, id] of Object.entries(GUEST_IDS)) {
+      const btn = el(id);
+      btn.disabled = guestsDisabled;
+      btn.setAttribute('aria-pressed', String(!guestsDisabled && state.guests === Number(gKey)));
+    }
+
+    const rec = computeRecommendation(state);
+    const activeAmount = rec.tiers.includes(state.customAmount) ? state.customAmount : rec.suggested;
+
+    el('resultKind').textContent = isFuneral ? t.resultFuneral : t.resultWedding;
+    el('ruleTag').textContent = isFuneral ? t.ruleFuneral : t.ruleWedding;
+    el('amountValue').textContent = formatTWD(activeAmount);
+    el('amountHint').textContent = `${t.rangeLabel}: ${formatTWD(rec.min)} – ${formatTWD(rec.max)} · ${isFuneral ? t.funeralHintNote : t.weddingHintNote}`;
+
+    TIER_IDS.forEach((id, i) => {
+      const btn = el(id);
+      const amt = rec.tiers[i];
+      btn.dataset.amount = String(amt);
+      btn.textContent = formatTWD(amt);
+      btn.setAttribute('aria-pressed', String(amt === activeAmount));
+    });
+
+    el('tip-0').textContent = isFuneral ? t.tipFuneral0 : t.tipWedding0;
+    el('tip-1').textContent = isFuneral ? t.tipFuneral1 : t.tipWedding1;
+    el('tip-2').textContent = isFuneral ? t.tipFuneral2 : t.tipWedding2;
+
+    const phrases = isFuneral ? FUNERAL_PHRASES : WEDDING_PHRASES;
+    const activePhrase = isFuneral ? state.phraseFuneral : state.phraseWedding;
+    PHRASE_IDS.forEach((id, i) => {
+      const btn = el(id);
+      const p = phrases[i];
+      btn.dataset.phrase = p;
+      btn.textContent = p;
+      btn.setAttribute('aria-pressed', String(p === activePhrase));
+    });
+
+    const lines = buildEnvelopeLines({
+      mode: state.mode,
+      rel: state.rel,
+      phrase: activePhrase,
+      recipient: state.recipient,
+      sender: state.sender
+    });
+    el('envelopeCard').dataset.mode = state.mode;
+    el('sealBadge').textContent = isFuneral ? t.sealClosed : t.sealOpen;
+    el('envRecipient').textContent = lines.recipient;
+    el('envPhrase').textContent = lines.phrase;
+    el('envSender').textContent = lines.sender;
+
+    const amtDigits = Number(activeAmount).toLocaleString('en-US');
+    el('backNote').textContent = (isFuneral ? t.backNoteFuneral : t.backNoteWedding).replace('{amount}', amtDigits);
+
+    el('recipientInput').placeholder = isFuneral ? t.recipientPhFuneral : t.recipientPhWedding;
+    el('senderInput').placeholder = t.senderPh;
+    if (el('recipientInput').value !== state.recipient) el('recipientInput').value = state.recipient;
+    if (el('senderInput').value !== state.sender) el('senderInput').value = state.sender;
+  }
+
+  function translate() {
+    const code = currentLang();
+    const t = messages[code];
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    language.options[0].textContent = t.auto;
+    language.value = choice || 'auto';
+    for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
+    for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+    const fb = el('feedback');
+    if (fb) {
+      const ver = typeof RELEASE === 'string' ? RELEASE : '';
+      const params = new URLSearchParams({ app: 'tw-red-envelope', v: ver, lang: code });
+      fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+    }
+    render();
+  }
+
+  language.onchange = () => {
+    choice = matchLanguage(language.value);
+    try {
+      if (choice) localStorage.setItem(langStorageKey, choice);
+      else localStorage.removeItem(langStorageKey);
+    } catch {}
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+    translate();
+  };
+  window.addEventListener('languagechange', () => { if (!choice) translate(); });
+
+  el('help').onclick = () => dialog.showModal();
+  document.addEventListener('keydown', event => {
+    if (event.key === '?' && !dialog.open && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+      event.preventDefault();
+      dialog.showModal();
+    }
+  });
+
+  el('modeWedding').onclick = () => {
+    if (state.mode === 'wedding') return;
+    state.mode = 'wedding';
+    state.customAmount = null;
+    saveState();
+    render();
+  };
+  el('modeFuneral').onclick = () => {
+    if (state.mode === 'funeral') return;
+    state.mode = 'funeral';
+    state.customAmount = null;
+    saveState();
+    render();
+  };
+
+  for (const [relKey, id] of Object.entries(REL_IDS)) {
+    el(id).onclick = () => {
+      state.rel = relKey;
+      state.customAmount = null;
+      saveState();
+      render();
+    };
+  }
+
+  for (const id of VENUE_IDS) {
+    el(id).onclick = () => {
+      const key = el(id).dataset.venue;
+      if (state.mode === 'funeral') state.occasion = key;
+      else state.venue = key;
+      state.customAmount = null;
+      saveState();
+      render();
+    };
+  }
+
+  for (const [gKey, id] of Object.entries(GUEST_IDS)) {
+    el(id).onclick = () => {
+      state.guests = Number(gKey);
+      state.customAmount = null;
+      saveState();
+      render();
+    };
+  }
+
+  for (const id of TIER_IDS) {
+    el(id).onclick = () => {
+      state.customAmount = Number(el(id).dataset.amount);
+      saveState();
+      render();
+    };
+  }
+
+  for (const id of PHRASE_IDS) {
+    el(id).onclick = () => {
+      const phrase = el(id).dataset.phrase;
+      if (state.mode === 'funeral') state.phraseFuneral = phrase;
+      else state.phraseWedding = phrase;
+      saveState();
+      render();
+    };
+  }
+
+  el('recipientInput').addEventListener('input', event => {
+    state.recipient = event.target.value.slice(0, 24);
+    saveState();
+    render();
+  });
+
+  el('senderInput').addEventListener('input', event => {
+    state.sender = event.target.value.slice(0, 20);
+    saveState();
+    render();
+  });
+
+  el('resetEnvelope').onclick = () => {
+    const previous = Object.assign({}, state);
+    state = Object.assign({}, DEFAULT_STATE);
+    saveState();
+    render();
+    const t = messages[currentLang()];
+    showToast(t.resetDone, 4000, () => {
+      state = previous;
+      saveState();
+      render();
+    });
+  };
+
+  async function copyTextSafe(text) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  el('copyEnvelope').onclick = async () => {
+    const t = messages[currentLang()];
+    const activePhrase = state.mode === 'funeral' ? state.phraseFuneral : state.phraseWedding;
+    const lines = buildEnvelopeLines({
+      mode: state.mode,
+      rel: state.rel,
+      phrase: activePhrase,
+      recipient: state.recipient,
+      sender: state.sender
+    });
+    const body = `${lines.recipient}\n${lines.phrase}\n${lines.sender}`;
+    const ok = await copyTextSafe(body);
+    showToast(ok ? t.copiedWriting : t.copyFailed);
+  };
+
+  el('copySummary').onclick = async () => {
+    const t = messages[currentLang()];
+    const isFuneral = state.mode === 'funeral';
+    const rec = computeRecommendation(state);
+    const activeAmount = rec.tiers.includes(state.customAmount) ? state.customAmount : rec.suggested;
+    const activePhrase = isFuneral ? state.phraseFuneral : state.phraseWedding;
+    const relName = el(REL_IDS[state.rel]).textContent;
+    const activeVenue = isFuneral ? state.occasion : state.venue;
+    const venueIdx = (isFuneral ? FUNERAL_VENUES : WEDDING_VENUES).indexOf(activeVenue);
+    const venueName = el(VENUE_IDS[Math.max(0, venueIdx)]).textContent;
+    const shareHash = new URLSearchParams({
+      mode: state.mode,
+      rel: state.rel,
+      venue: activeVenue,
+      guests: String(state.guests),
+      phrase: activePhrase
+    }).toString();
+    const shareUrl = location.protocol === 'file:'
+      ? 'https://peterkuo.github.io/tw-red-envelope/#' + shareHash
+      : location.origin + location.pathname + '#' + shareHash;
+    const title = isFuneral ? t.resultFuneral : t.resultWedding;
+    const summaryText = `${title}: ${formatTWD(activeAmount)} (${relName} · ${venueName}) · 「${activePhrase}」\n${shareUrl}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t.appTitle, text: summaryText, url: shareUrl });
+        showToast(t.copiedSummary);
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+    const ok = await copyTextSafe(summaryText);
+    showToast(ok ? t.copiedSummary : t.copyFailed);
+  };
+
   translate();
-};
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
-translate();
 
-// Replace this demo with the actual tool.
-let count = 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+  function showFatalEscape() {
+    if (el('fatalEscape')) return;
+    const bar = document.createElement('div');
+    bar.id = 'fatalEscape';
+    bar.setAttribute('role', 'alert');
+    bar.style.cssText = 'position:fixed;inset:auto 12px 12px 12px;background:#2c2a27;color:#fffef9;padding:10px 14px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:9999;font-size:.9rem';
+    const msg = document.createElement('span');
+    msg.textContent = currentLang() === 'zh-TW' ? '畫面發生未預期錯誤，可重設並重新載入。' : 'Unexpected error occurred. Reset and reload.';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = currentLang() === 'zh-TW' ? '重設狀態' : 'Reset state';
+    btn.style.cssText = 'min-height:44px;padding:6px 12px;border-radius:8px;border:0;background:#fffef9;color:#2c2a27;font-weight:700;cursor:pointer';
+    btn.onclick = () => {
+      try { localStorage.removeItem(stateStorageKey); } catch {}
+      state = Object.assign({}, DEFAULT_STATE);
+      render();
+      bar.remove();
+    };
+    bar.append(msg, btn);
+    document.body.appendChild(bar);
+  }
+  window.addEventListener('error', showFatalEscape);
+  window.addEventListener('unhandledrejection', showFatalEscape);
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    WEDDING_POOL,
+    FUNERAL_POOL,
+    WEDDING_MATRIX,
+    FUNERAL_MATRIX,
+    computeRecommendation,
+    buildEnvelopeLines,
+    formatTWD
+  };
+}
 </script>
 </body>
 </html>

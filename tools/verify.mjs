@@ -9,6 +9,7 @@ import { isAllowedPreviewFile } from './preview.mjs';
 import { validateDirectoryNames } from './directory-names.mjs';
 
 const { messages, detectLanguage } = createRequire(import.meta.url)('../locales.js');
+const { WEDDING_POOL, FUNERAL_POOL, computeRecommendation, buildEnvelopeLines, formatTWD } = createRequire(import.meta.url)('../app.js');
 const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n');
 
 test('manual update instructions require a visible update control', () => {
@@ -181,7 +182,7 @@ test('localized public directory names', t => {
   if (Object.values(names).every(name => name === '')) {
     return t.skip('Starter only. Fill all 18 names in tools/directory-names.json before publishing.');
   }
-  validateDirectoryNames(names);
+  validateDirectoryNames(names, 'tw-red-envelope');
 });
 
 test('browser launches advance independently from installed windows, including offline retries',async()=>{
@@ -344,4 +345,39 @@ test('interactive controls with ids in index.html are wired in scripts', () => {
     const wired = new RegExp(`(['"\`#])${escaped}\\b`).test(scripts);
     assert.ok(wired, `Orphan <${tag} id="${id}"> in index.html is never referenced by any script`);
   }
+});
+
+test('Taiwan wedding/funeral rules, region marker, and vertical calligraphy templates', () => {
+  assert.match(read('index.html'), /data-region="TW"/);
+  assert.match(read('index.html'), /Beta/);
+
+  for (const n of WEDDING_POOL) {
+    assert.equal(n % 200, 0, 'Wedding amount must be even hundred: ' + n);
+    assert.ok(!String(n).includes('4'), 'Wedding amount must avoid 4: ' + n);
+    assert.ok(![3000, 5000, 7000, 9000].includes(n), 'Avoid odd-thousand amount: ' + n);
+  }
+  for (const n of FUNERAL_POOL) {
+    assert.equal((n / 100) % 2, 1, 'Funeral amount must be odd hundred: ' + n);
+    assert.ok(!String(n).includes('4'), 'Funeral amount must avoid 4: ' + n);
+  }
+
+  const singleHotel = computeRecommendation({ mode: 'wedding', rel: 'friend', venue: 'hotel', guests: 1 });
+  const coupleHotel = computeRecommendation({ mode: 'wedding', rel: 'friend', venue: 'hotel', guests: 2 });
+  assert.ok(coupleHotel.suggested > singleHotel.suggested);
+
+  const absent1 = computeRecommendation({ mode: 'wedding', rel: 'close', venue: 'absent', guests: 1 });
+  const absent3 = computeRecommendation({ mode: 'wedding', rel: 'close', venue: 'absent', guests: 3 });
+  assert.equal(absent1.suggested, absent3.suggested);
+
+  const funeral = computeRecommendation({ mode: 'funeral', rel: 'close', occasion: 'public' });
+  assert.ok(FUNERAL_POOL.includes(funeral.suggested));
+  assert.equal(formatTWD(3600), 'NT$ 3,600');
+
+  const wLines = buildEnvelopeLines({ mode: 'wedding', rel: 'close', phrase: '百年好合', recipient: '王小明 & 陳小美', sender: '林大華' });
+  assert.match(wLines.recipient, /賢伉儷/);
+  assert.match(wLines.sender, /敬賀/);
+
+  const fLines = buildEnvelopeLines({ mode: 'funeral', rel: 'family', phrase: '奠儀', recipient: '王老先生', sender: '林大華' });
+  assert.match(fLines.recipient, /千古/);
+  assert.match(fLines.sender, /晚輩.*敬輓/);
 });

@@ -1,7 +1,7 @@
 {
-  "name": "tw-red-envelope",
-  "short_name": "tw-red-envelope",
-  "lang": "en",
+  "name": "台灣紅白包行情＆禮袋範本",
+  "short_name": "紅白包行情",
+  "lang": "zh-TW",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

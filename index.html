@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="TW">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="tw-red-envelope — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Taiwan wedding red envelope and funeral white envelope amount suggestions with vertical calligraphy templates. 100% local, offline-ready.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="tw-red-envelope">
-  <meta property="og:description" content="tw-red-envelope — a simple offline counter for phones, tablets and desktops.">
-  <title>tw-red-envelope</title>
+  <meta property="og:title" content="Taiwan Red &amp; White Envelope Guide (TW)">
+  <meta property="og:description" content="Auspicious red/white envelope amounts by relationship &amp; venue tier in Taiwan, plus live vertical calligraphy envelope templates.">
+  <title>Taiwan Red &amp; White Envelope Guide (TW)</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -23,26 +23,159 @@
   <script defer src="./versions.js"></script>
   <!-- /web:head -->
 </head>
-<body>
+<body data-mode="wedding">
   <main>
     <header>
-      <strong dir="ltr">tw-red-envelope</strong>
-      <small id="version" dir="ltr"></small>
-      <select id="language" aria-label="Language"></select>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+      <div class="brand">
+        <strong id="appTitle" data-text="appTitle">Taiwan Red &amp; White Envelope</strong>
+        <small class="meta-line" dir="ltr"><span id="version"></span> · Beta <span class="author-tag">by TaiOne</span></small>
+      </div>
+      <div class="header-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div class="workspace">
+      <section class="panel panel-calc" aria-labelledby="calcHeading">
+        <div class="panel-top">
+          <h1 id="calcHeading" class="sr-only" data-text="appTitle">Taiwan Red &amp; White Envelope</h1>
+          <div class="mode-switch" role="group" aria-label="Envelope type">
+            <button id="modeWedding" type="button" aria-pressed="true" data-text="modeWedding">Wedding (Red)</button>
+            <button id="modeFuneral" type="button" aria-pressed="false" data-text="modeFuneral">Funeral (White)</button>
+          </div>
+          <span class="region-badge" data-text="regionBadge">Taiwan (TW) · TWD</span>
+        </div>
+
+        <div class="control-group">
+          <div class="group-label" data-text="labelRelationship">Relationship</div>
+          <div class="pill-grid pill-grid-3" role="group" aria-label="Relationship">
+            <button id="rel-acquaintance" type="button" class="pill" data-rel="acquaintance" aria-pressed="false" data-text="relAcquaintance">Coworker</button>
+            <button id="rel-friend" type="button" class="pill" data-rel="friend" aria-pressed="false" data-text="relFriend">Friend</button>
+            <button id="rel-close" type="button" class="pill" data-rel="close" aria-pressed="true" data-text="relClose">Close Friend</button>
+            <button id="rel-bestie" type="button" class="pill" data-rel="bestie" aria-pressed="false" data-text="relBestie">Best Friend</button>
+            <button id="rel-relative" type="button" class="pill" data-rel="relative" aria-pressed="false" data-text="relRelative">Relative</button>
+            <button id="rel-family" type="button" class="pill" data-rel="family" aria-pressed="false" data-text="relFamily">Immediate Family</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div id="venueLabel" class="group-label" data-text="labelVenueWedding">Venue Tier</div>
+          <div class="pill-grid pill-grid-2" role="group" aria-label="Venue or occasion">
+            <button id="venue-absent" type="button" class="pill" data-venue="absent" aria-pressed="false">Gift Only</button>
+            <button id="venue-banquet" type="button" class="pill" data-venue="banquet" aria-pressed="false">Casual Banquet</button>
+            <button id="venue-hall" type="button" class="pill" data-venue="hall" aria-pressed="true">Banquet Hall</button>
+            <button id="venue-hotel" type="button" class="pill" data-venue="hotel" aria-pressed="false">5-Star Hotel</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="guestsGroup">
+          <div class="group-label-row">
+            <span class="group-label" data-text="labelGuests">Attendees</span>
+            <small id="guestsNote" class="group-note"></small>
+          </div>
+          <div class="pill-grid pill-grid-3" role="group" aria-label="Attendees">
+            <button id="guests-1" type="button" class="pill" data-guests="1" aria-pressed="true" data-text="guests1">1 Guest</button>
+            <button id="guests-2" type="button" class="pill" data-guests="2" aria-pressed="false" data-text="guests2">2 Guests</button>
+            <button id="guests-3" type="button" class="pill" data-guests="3" aria-pressed="false" data-text="guests3">Family (3+)</button>
+          </div>
+        </div>
+
+        <div class="result-card" aria-live="polite">
+          <div class="result-head">
+            <span id="resultKind" class="result-kind"></span>
+            <span id="ruleTag" class="rule-tag"></span>
+          </div>
+          <div id="amountValue" class="amount-value" dir="ltr">NT$ 3,600</div>
+          <p id="amountHint" class="amount-hint"></p>
+
+          <div class="tier-row" role="group" aria-label="Suggested amount tiers">
+            <button id="tier-0" type="button" class="tier-btn" dir="ltr" aria-pressed="false">NT$ 2,600</button>
+            <button id="tier-1" type="button" class="tier-btn" dir="ltr" aria-pressed="true">NT$ 3,600</button>
+            <button id="tier-2" type="button" class="tier-btn" dir="ltr" aria-pressed="false">NT$ 6,000</button>
+          </div>
+
+          <ul class="tips-list">
+            <li id="tip-0"></li>
+            <li id="tip-1"></li>
+            <li id="tip-2"></li>
+          </ul>
+          <p class="disclaimer" data-text="disclaimer"></p>
+        </div>
+      </section>
+
+      <section class="panel panel-envelope" aria-labelledby="envelopeHeading">
+        <div class="envelope-head">
+          <h2 id="envelopeHeading" data-text="templateHeading">Vertical Envelope Template</h2>
+          <div class="envelope-actions">
+            <button id="copySummary" type="button" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span data-text="shareSummary">Share / Copy</span>
+            </button>
+            <button id="copyEnvelope" type="button" class="btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copyText">Copy Writing</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="envelope-stage">
+          <div id="envelopeCard" class="envelope-card" data-mode="wedding" dir="ltr">
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <span id="sealBadge" class="seal-badge"></span>
+            <div class="envelope-frame">
+              <div id="envRecipient" class="env-col env-recipient"></div>
+              <div id="envPhrase" class="env-col env-phrase"></div>
+              <div id="envSender" class="env-col env-sender"></div>
+            </div>
+          </div>
+          <p id="backNote" class="back-note"></p>
+        </div>
+
+        <div class="control-group">
+          <div class="group-label" data-text="labelPhrase">Greeting / Condolence</div>
+          <div class="phrase-grid" role="group" aria-label="Calligraphy phrase">
+            <button id="phrase-0" type="button" class="pill phrase-pill" aria-pressed="true"></button>
+            <button id="phrase-1" type="button" class="pill phrase-pill" aria-pressed="false"></button>
+            <button id="phrase-2" type="button" class="pill phrase-pill" aria-pressed="false"></button>
+            <button id="phrase-3" type="button" class="pill phrase-pill" aria-pressed="false"></button>
+            <button id="phrase-4" type="button" class="pill phrase-pill" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <div class="name-inputs">
+          <label class="field">
+            <span id="recipientLabel" data-text="labelRecipient">Recipient (optional)</span>
+            <input id="recipientInput" type="text" maxlength="24" autocomplete="off">
+          </label>
+          <label class="field">
+            <span id="senderLabel" data-text="labelSender">Sender signature (optional)</span>
+            <input id="senderInput" type="text" maxlength="20" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="reset-row">
+          <span class="privacy-note" data-text="localOnlyNote">100% local preview · names are never uploaded or shared in URLs</span>
+          <button id="resetEnvelope" type="button" class="btn-subtle" data-text="resetDefaults">Reset</button>
+        </div>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+    <section class="guide-section">
+      <h3 data-text="guideRegionTitle">Region &amp; Scope</h3>
+      <p data-text="guideRegionBody"></p>
+      <h3 data-text="guideRulesTitle">Amount Rules</h3>
+      <p data-text="guideRulesBody"></p>
+      <h3 data-text="guideTemplateTitle">Envelope Layout</h3>
+      <p data-text="guideTemplateBody"></p>
+      <p class="disclaimer" data-text="disclaimer"></p>
+    </section>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
@@ -72,6 +205,10 @@
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
+  </div>
 </body>
 </html>

@@ -2,7 +2,10 @@
 
 // Adapt this guard when replacing the counter. Preserve any work in progress.
 function canApplyUpdate() {
-  return count === 0;
+  if (typeof count !== 'undefined') return count === 0;
+  const r = document.getElementById('recipientInput')?.value?.trim();
+  const s = document.getElementById('senderInput')?.value?.trim();
+  return !r && !s;
 }
 
 const installedMode = navigator.standalone === true ||

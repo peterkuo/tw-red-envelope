@@ -1,41 +1,42 @@
 # tw-red-envelope 接手紀錄
 
+## 發布排程狀態（重要）
+
+- **目前狀態：待 GH 發布員統一建倉發布**
+- 本機已完成 `v001 · Beta` 開發、自動化驗收、`catalog.mjs --add` 登記與本機 `git commit`；**尚未**建立 GitHub 遠端儲存庫、**尚未**推送亦**尚未**啟用 GitHub Pages。
+- 目標遠端：`peterkuo/tw-red-envelope`（公開 Repo、`main` 分支根目錄啟用 Pages、正式網址預計 `https://peterkuo.github.io/tw-red-envelope/`）。
+- 公開清單標記：**(A) 類硬地區限定 App**，請於 `webApps` 該列標記 **`data-region="TW"`** 及低調 **`Beta`** 標籤。
+
 ## 施工前查核與適用條件
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
+- 2026-12-26 開工讀畢 `webapp-kit/AGENTS.md`、`languages.md`、`publishing.md`、`design.md` 與 `docs/TASTE.md`。
+- **地區限定分類**：依 `languages.md`，屬 **(A) 類硬地區限定 App**（`data-region="TW"`），專供台灣婚喪禮金行情與直式禮袋書寫參考。
+- **Beta 期語系與轉正門檻**：依 `languages.md` 豁免條款，Beta 期產品內文 UI 僅提供 `zh-TW` 與 `en`（其餘 16 語系保留範本說明／安裝／更新字詞，產品內文安全回退至 `en`）；`tools/directory-names.json` 已填齊全部 18 語系簡短名稱並附註 `(TW)`。
+- **分享歸類（R053 / R102）**：屬「生成器／帶參數計算工具」，主頁右側範本區置有單一主強調按鈕「分享／複製建議」，分享內容含金額摘要、關係／場地、賀輓詞與可還原狀態的 `#mode=...&rel=...&venue=...&guests=...&phrase=...` 連結，**嚴格排除個人填寫之收禮人／送禮人姓名**。
 
-## 預覽編號
+## 預覽編號與 Beta 標記
 
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
+- `version.js` 維持 `const RELEASE = 'v001';`，頁首以純文字顯示 `v001 · Beta by TaiOne`。
+- 已於本機執行 `node tools/prepare-preview.mjs` 建置 `offline.html`。
 
-## 歷史版本
+## 檔案分工與資料保存
 
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
+- `index.html` / `style.css` / `app.js`：無印良品式和紙底色搭配朱砂紅（婚禮）／墨青灰（喪禮）雙模式版面，支援直式書寫 `writing-mode: vertical-rl` 禮袋即時預覽與 Top Layer `#toast`（含重設 4 秒 Undo）。
+- `locales.js`：保留全 18 語系系統鍵，產品內文提供 `zh-TW` 與 `en`，其餘語系回退 `en`。
+- `localStorage` 僅保存 `tw-red-envelope.language` 與 `tw-red-envelope.state.v1`（含 `schemaVersion: 1`，全程包於 `try/catch`），並相容 `tools/history.mjs` 單檔隔離規則。
+- `tools/icons.mjs`：已生成專屬紅包袋造型 `icons/app-180.png`、`192.png`、`512.png`，後續切勿覆蓋。
 
 ## 正式站瀏覽統計
 
-- 使用 taione 的 GoatCounter，限定正式站 /tw-red-envelope/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
+- 使用 `taione.goatcounter.com/count`，限定 `https://peterkuo.github.io/tw-red-envelope/`（含 `index.html`），排除本機預覽、離線單檔與網址參數／片段。
 
-## 共用測試清單
+## 本機預覽、測試與驗證結果
 
-依 webapp-kit 的 publishing.md 把 tw-red-envelope 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
+- 已於 `webapp-kit` 登記 `node tools/catalog.mjs --add tw-red-envelope`。
+- 執行 `node tools/prepare-preview.mjs`、`node --test tools/verify.mjs`、`node ../webapp-kit/tools/stability-lint.mjs tw-red-envelope`、`node ../webapp-kit/tools/stability-smoke.mjs tw-red-envelope` 全數 PASS（實測摘要見對話回報，含無頭 Edge 桌面 1280×800、手機 390×844 與橫向 844×390、損毀儲存容錯、斷網互動、狂點防呆及 `file://` 開啟 `offline.html`）。
+- 實機 iPhone Safari / Android Chrome 主畫面安裝與實機捲動為待測項目（待 GH 發布員上線後實測）。
 
-## GitHub 公開目錄與頂端驗收
+## 下一步
 
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+1. 由 **GH 發布員**依序執行建倉（`peterkuo/tw-red-envelope`）、`git push`、啟用 Pages、線上驗收與投遞 `directory-queue`（帶 `data-region="TW"` 與 `Beta` 標籤）。
+2. 日後欲移除 `Beta` 標記轉正前，依 `webapp-kit/docs/PERSONA-QA.md` 通過 5 角色黑盒假人驗貨。
