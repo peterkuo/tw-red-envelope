@@ -40,3 +40,11 @@
 
 1. 由 **GH 發布員**依序執行建倉（`peterkuo/tw-red-envelope`）、`git push`、啟用 Pages、線上驗收與投遞 `directory-queue`（帶 `data-region="TW"` 與 `Beta` 標籤）。
 2. 日後欲移除 `Beta` 標記轉正前，依 `webapp-kit/docs/PERSONA-QA.md` 通過 5 角色黑盒假人驗貨。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T10:15:06.164Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/tw-red-envelope（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/tw-red-envelope/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs tw-red-envelope --sync --queue` 投遞至 `webApps` 待合批收錄。
