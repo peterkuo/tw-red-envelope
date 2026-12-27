@@ -24,6 +24,7 @@ body[data-mode="funeral"] {
 
 * { box-sizing: border-box }
 
+[hidden] { display: none !important; }
 :root { --top-gap: 40px }
 @supports (height: 1svh) {
   :root { --top-gap: clamp(40px, 6svh, 72px) }
@@ -638,6 +639,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
   align-items: center;
   gap: 10px;
 }
+#toast:not(:popover-open):not(.show) { display: none; }
 
 #toast.has-action {
   pointer-events: auto;
